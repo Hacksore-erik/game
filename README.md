@@ -26,3 +26,6 @@ Deploy with GitHub Pages and open in Safari on iPhone.
 - Real external GLB vehicle mesh and materials; no procedural car body.
 - Mobile-safe viewport, touch controls and responsive HUD.
 - No build step; static GitHub Pages deployment.
+
+## City environment assets
+The road tiles, apartment blocks and street lights are separate GLB models loaded at runtime from Vinish.Dev's City Kit. They are licensed CC BY 4.0; credit: "Vinish.Dev City Kit" (https://vinish.dev/free-3d-models/city-kit), CC BY 4.0.
