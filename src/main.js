@@ -174,7 +174,7 @@ function spawnVehicle(j,approach,lane=0,forcedType=null){
 }
 const approachName=['N','E','S','W'];
 function getPhaseFor(v){return (v.dir===0||v.dir===2)?'ns':'ew';}
-function canEnter(v,j){if(j.incident==='signal')return false;if(priority>0&&v.type==='emergency')return true;return j.phases[getPhaseFor(v)]===true;}
+function canEnter(v,j){if(j.incident==='signal')return false;if(j.clearance>0)return false;if(priority>0&&v.type==='emergency')return true;return j.phases[getPhaseFor(v)]===true;}
 function distToStop(v){return 9-Math.abs(v.posAlong);}
 function closestLeader(v){let best=null,gap=Infinity;for(const o of vehicles){if(o===v||o.done||o.from!==v.from||o.dir!==v.dir||o.lane!==v.lane)continue;const d=(o.posAlong-v.posAlong)*v.sign;if(d>0&&d<gap){gap=d;best=o;}}return best?{vehicle:best,gap}:null;}
 function junctionFor(v){return junctions.find(j=>j.id===v.from)||junctions[0];}
@@ -208,7 +208,7 @@ function updateTraffic(dt){
    const t=Math.min(1,(v.posAlong-9)/20);v.mesh.rotation.y+=(v.routeDest==='left'?.035:-.035)*dt*8;px+=(v.dir===0||v.dir===2?(v.routeDest==='left'?1:-1):0)*t*5;pz+=(v.dir===1||v.dir===3?(v.routeDest==='left'?-1:1):0)*t*5;
   }
   v.mesh.position.set(px,.02,pz);
-  v.mesh.rotation.y=v.dir===0?Math.PI:v.dir===1?-Math.PI/2:v.dir===2?0:Math.PI/2;
+  v.mesh.rotation.y=v.dir===0?Math.PI:v.dir===1?-Math.PI/2:v.dir===2?0:Math.PI/2; if(v.posAlong>9&&v.routeDest!=='straight'){const t=Math.min(1,(v.posAlong-9)/20),turn=(v.routeDest==='left'?1:-1)*t*Math.PI/2;v.mesh.rotation.y+=(v.dir===0?turn:v.dir===1?turn:v.dir===2?turn:v.dir===3?turn:0);}
   if(v.posAlong>31){v.mesh.visible=false;}
   if(v.wait>45){v.mesh.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissive)o.material.emissiveIntensity=.9});}
  }
