@@ -2,53 +2,13 @@
 <html lang="ru"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#131b1c"><meta name="description" content="Traffic Master — 3D traffic management simulator">
-<title>TRAFFIC MASTER — City Control</title><link rel="stylesheet" href="./src/style.css">
-</head><body>
+<title>TRAFFIC MASTER — City Control</title><link rel="stylesheet" href="./src/style.css"></head><body>
 <div id="viewport"></div>
-<header class="topbar">
- <a class="brand" href="#"><span class="brand-mark">T</span><span>TRAFFIC <b>MASTER</b><small>CITY CONTROL DIVISION</small></span></a>
- <div class="top-stats">
-  <div class="stat"><span>В ПОТОКЕ</span><b id="stat-cars">0</b></div>
-  <div class="stat"><span>СР. СКОРОСТЬ</span><b><i id="stat-speed">0</i><small> км/ч</small></b></div>
-  <div class="stat"><span>ЭФФЕКТИВНОСТЬ</span><b id="stat-efficiency">100<small>%</small></b></div>
- </div>
- <button class="icon-button" id="pause-button" aria-label="Пауза">Ⅱ</button>
-</header>
-<div class="left-rail">
- <div class="level-card glass"><div class="eyebrow">ОПЕРАЦИЯ 01 / 06</div><h1>Час пик<br><em>в центре</em></h1><p>Разгрузи перекрёсток и восстанови движение.</p><div class="objective"><span>ПРОПУСТИТЬ АВТОМОБИЛЕЙ</span><b id="objective-count">0 / 80</b><div class="track"><i id="objective-progress"></i></div></div></div>
- <div class="legend glass"><div class="legend-title">КАРТА ПОТОКОВ</div><div><i class="dot green"></i> Свободное движение</div><div><i class="dot amber"></i> Замедление</div><div><i class="dot red"></i> Затор</div></div>
-</div>
-<div class="right-panel glass">
- <div class="panel-heading"><span>ЦЕНТР УПРАВЛЕНИЯ</span><span class="live"><i></i> LIVE</span></div>
- <div class="signal-control">
-  <div class="signal-row"><div><b>СЕВЕР ↕ ЮГ</b><small id="ns-state">ЗЕЛЁНЫЙ СИГНАЛ</small></div><button id="ns-button" class="phase-button active"><span></span></button></div>
-  <div class="signal-row"><div><b>ВОСТОК ↔ ЗАПАД</b><small id="ew-state">КРАСНЫЙ СИГНАЛ</small></div><button id="ew-button" class="phase-button"><span></span></button></div>
- </div>
- <div class="panel-actions"><button id="auto-button" class="control-button selected">АВТОФАЗЫ <b>ВКЛ</b></button><button id="adaptive-button" class="control-button">АДАПТИВНЫЙ РЕЖИМ</button></div>
- <div class="divider"></div>
- <div class="tool-label">ИНСТРУМЕНТЫ</div>
- <div class="tools">
-  <button data-tool="inspect" class="tool active"><span>⌖</span>Обзор</button>
-  <button data-tool="signal" class="tool"><span>◉</span>Светофор</button>
-  <button data-tool="road" class="tool"><span>↔</span>Полосы</button>
-  <button data-tool="priority" class="tool"><span>⇧</span>Приоритет</button>
- </div>
- <div class="divider"></div>
- <div class="panel-footer"><div><small>ТЕКУЩАЯ НАГРУЗКА</small><b id="congestion-text">Умеренная</b></div><div class="congestion"><i id="congestion-bar"></i></div></div>
-</div>
-<div class="bottom-hud">
- <div class="camera-controls glass"><button id="zoom-out">−</button><span>КАМЕРА</span><button id="zoom-in">+</button><button id="camera-reset">↗</button></div>
- <div class="toast glass" id="toast">Выбери инструмент и взаимодействуй с городом</div>
- <button class="play-button" id="restart-button">↻ <span>ПЕРЕЗАПУСТИТЬ</span></button>
-</div>
-<div class="start-screen" id="start-screen">
- <div class="start-backdrop"></div><div class="start-content">
-  <div class="start-kicker">URBAN MOBILITY SIMULATION</div><div class="start-logo">TRAFFIC<br><strong>MASTER</strong></div>
-  <p>Город движется. Твоя задача — заставить его двигаться лучше.</p>
-  <button id="start-button">НАЧАТЬ ОПЕРАЦИЮ <span>→</span></button>
-  <div class="start-note">3D CITY SIMULATION · CHAPTER ONE</div>
- </div>
-</div>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">T</span><span>TRAFFIC <b>MASTER</b><small>CITY CONTROL DIVISION</small></span></a>
+<div class="top-stats"><div class="stat"><span>В ПОТОКЕ</span><b id="stat-cars">0</b></div><div class="stat"><span>СР. СКОРОСТЬ</span><b><i id="stat-speed">0</i><small> км/ч</small></b></div><div class="stat"><span>ЭФФЕКТИВНОСТЬ</span><b id="stat-efficiency">100<small>%</small></b></div></div><button class="icon-button" id="pause-button">Ⅱ</button></header>
+<div class="left-rail"><div class="level-card glass"><div class="eyebrow">ОПЕРАЦИЯ 01 / 06</div><h1>Час пик<br><em>в центре</em></h1><p>Разгрузи перекрёсток и восстанови движение.</p><div class="objective"><span>ПРОПУСТИТЬ АВТОМОБИЛЕЙ</span><b id="objective-count">0 / 80</b><div class="track"><i id="objective-progress"></i></div></div></div><div class="legend glass"><div class="legend-title">КАРТА ПОТОКОВ</div><div><i class="dot green"></i> Свободное движение</div><div><i class="dot amber"></i> Замедление</div><div><i class="dot red"></i> Затор</div></div></div>
+<div class="right-panel glass"><div class="panel-heading"><span>ЦЕНТР УПРАВЛЕНИЯ</span><span class="live"><i></i> LIVE</span></div><div class="signal-control"><div class="signal-row"><div><b>СЕВЕР ↕ ЮГ</b><small id="ns-state">ЗЕЛЁНЫЙ СИГНАЛ</small></div><button id="ns-button" class="phase-button active"><span></span></button></div><div class="signal-row"><div><b>ВОСТОК ↔ ЗАПАД</b><small id="ew-state">КРАСНЫЙ СИГНАЛ</small></div><button id="ew-button" class="phase-button"><span></span></button></div></div><div class="panel-actions"><button id="auto-button" class="control-button selected">АВТОФАЗЫ <b>ВКЛ</b></button><button id="adaptive-button" class="control-button">АДАПТИВНЫЙ РЕЖИМ</button></div><div class="divider"></div><div class="tool-label">ИНСТРУМЕНТЫ</div><div class="tools"><button data-tool="inspect" class="tool active"><span>⌖</span>Обзор</button><button data-tool="signal" class="tool"><span>◉</span>Светофор</button><button data-tool="road" class="tool"><span>↔</span>Полосы</button><button data-tool="priority" class="tool"><span>⇧</span>Приоритет</button></div><div class="divider"></div><div class="panel-footer"><div><small>ТЕКУЩАЯ НАГРУЗКА</small><b id="congestion-text">Умеренная</b></div><div class="congestion"><i id="congestion-bar"></i></div></div></div>
+<div class="bottom-hud"><div class="camera-controls glass"><button id="zoom-out">−</button><span>КАМЕРА</span><button id="zoom-in">+</button><button id="camera-reset">↗</button></div><div class="toast glass" id="toast">Выбери инструмент и взаимодействуй с городом</div><button class="play-button" id="restart-button">↻ <span>ПЕРЕЗАПУСТИТЬ</span></button></div>
+<div class="start-screen" id="start-screen"><div class="start-backdrop"></div><div class="start-content"><div class="start-kicker">URBAN MOBILITY SIMULATION</div><div class="start-logo">TRAFFIC<br><strong>MASTER</strong></div><p>Город движется. Твоя задача — заставить его двигаться лучше.</p><button id="start-button">НАЧАТЬ ОПЕРАЦИЮ <span>→</span></button><div class="start-note">3D CITY SIMULATION · CHAPTER ONE</div></div></div>
 <div class="message-modal hidden" id="result-modal"><div class="result-card glass"><div class="eyebrow">ОПЕРАЦИЯ ЗАВЕРШЕНА</div><h2>Город снова<br>движется.</h2><p id="result-description"></p><button id="next-level">ПРОДОЛЖИТЬ</button></div></div>
-<script type="module" src="./src/main.js"></script>
-</body></html>
+<script type="module" src="./src/main.js"></script></body></html>
