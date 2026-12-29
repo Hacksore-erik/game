@@ -11,3 +11,6 @@ canvas{filter:saturate(1.16) contrast(1.08) brightness(1.035)}
 /* CITY COMMAND 4.0 — live traffic forecast */
 .forecast-line{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:7px;letter-spacing:.7px;color:#aebbb1}.forecast-line b{font:600 12px 'Space Grotesk';color:var(--gold)}
 @media(max-width:650px){.forecast-line{font-size:5.5px;margin-top:8px;padding-top:7px}.forecast-line b{font-size:10px}}
+
+/* TRAFFIC COMMAND — mobile command deck polish */
+:root{--gold:#e8c17b;--green:#62e99a}button{user-select:none;-webkit-user-select:none}button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.control{min-height:72px}.signal-card,.mission-card,.bottom-panel{box-shadow:0 18px 55px #02070c80,inset 0 1px #ffffff18}@media(max-width:650px){.top-stats{gap:7px}.mission-card,.signal-card{top:61px}.bottom-panel{padding-bottom:max(9px,env(safe-area-inset-bottom))}.control{min-height:68px}.control b{font-size:7px}.control small{font-size:6px}}
