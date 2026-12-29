@@ -1,4 +1,4 @@
-# TRAFFIC MASTER — CITY COMMAND
+# TRAFFIC MASTER — CITY COMMAND 2.0
 Mobile-first 3D traffic management game built with Three.js.
 
 ## Objective
@@ -15,4 +15,4 @@ Guide 40 vehicles through the intersection before the 3-minute timer expires.
 ## Game loop
 Vehicles spawn in separated directional lanes, brake at red lights and maintain following distance. Vehicles leaving the city increase score and budget. Long queues reduce reputation. Reach 40 vehicles before time expires.
 
-Three.js is loaded from jsDelivr using the import map in index.html. GitHub Actions deploys the site to GitHub Pages.
+Three.js is loaded from jsDelivr using explicit ES module URLs. The 2.0 visual pass adds richer lighting, sharper shadows, roof equipment, roadside furniture, fuller trees, detailed vehicles and refined mobile glass UI. GitHub Actions deploys the site to GitHub Pages.
