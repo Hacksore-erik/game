@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const M=(c,r=.82,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
 export class CityWorld{
  constructor(scene){this.scene=scene;this.signals=[];this.makeGround();this.makeRoads();this.makeBuildings();this.makeDetails();this.makeSignals()}

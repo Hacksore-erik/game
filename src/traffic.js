@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const COLORS=[0xe1ded2,0xb64d42,0x3f6885,0xd5a64d,0x303a40,0x718c78,0xe9e8e0,0x66556c,0x9aadb0];const mat=(c,r=.38,m=.12)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
 export class TrafficSimulation{
  constructor(scene,world){this.scene=scene;this.world=world;this.vehicles=[];this.phases={ns:true,ew:false};this.auto=true;this.adaptive=false;this.phaseTimer=0;this.spawnTimer=0;this.passed=0;this.totalSpeed=0;this.queue=0;this.efficiency=100;this.paused=true;this.paint=COLORS.map(c=>mat(c));this.glass=mat(0x68868a,.22,.2);this.tire=mat(0x141819,.9);this.head=mat(0xffe8b3,.25);this.brake=mat(0xf04c42,.3)}
