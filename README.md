@@ -1,20 +1,27 @@
-# TRAFFIC MASTER — CITY COMMAND
+# TRAFFIC COMMAND — CITY UNDER CONTROL
 
-A mobile-first Three.js traffic-control strategy game for iPhone browsers.
+Mobile-first 3D traffic-control strategy game built with Three.js.
 
-## Play
-Open the GitHub Pages site and tap **Начать операцию**. Control the two crossing phases manually or enable AUTO. Reach 40 vehicles before the 3-minute timer expires.
+## Gameplay
+Manage North–South and East–West traffic phases to guide 40 vehicles through a busy city intersection before the three-minute shift ends. Cars, buses and trucks have different dimensions and speeds, follow lane spacing, brake at red lights and build queues when capacity is exceeded.
 
 ## Controls
-- **AUTO** — automatically alternate safe traffic phases.
-- **СЕВЕР — ЮГ / ВОСТОК — ЗАПАД** — manually open one pair of opposing approaches. A short all-red clearance interval is applied before switching.
-- **ПРИОРИТЕТ** — spend ₽300 for a temporary faster traffic cycle and increased throughput.
-- **Ⅱ / ▶** — pause and resume.
-- **☾ НОЧЬ** — toggle night lighting and headlights.
-- Drag on the 3D scene to orbit; pinch to zoom.
+- **AUTO** — automatic signal cycle.
+- **NORTH–SOUTH / EAST–WEST** — manually open one direction.
+- **PRIORITY** — spend ₽300 for a short faster adaptive signal cycle.
+- **Pause** — pause or resume the shift.
+- **NIGHT** — toggle city lighting and headlights.
+- Drag one finger to orbit the camera; pinch with two fingers to zoom.
 
-## Simulation
-Vehicles accelerate and brake smoothly, keep lane spacing, obey signal phases, and queue naturally. The intersection has an all-red transition clearance and a conflict-area occupancy check. Reaching the goal awards a win; queue pressure gradually lowers reputation.
+## Systems
+- Real-time vehicle simulation and lane-following.
+- Different vehicle classes: cars, buses and trucks.
+- Rush-hour waves that temporarily increase arrivals.
+- Queue, throughput, reputation, score and budget.
+- Live two-minute queue forecast.
+- 3D city, traffic signals, building windows, street furniture, headlights and shadows.
 
-## Tech
-Three.js ES modules are loaded from jsDelivr. No build step is required. GitHub Pages deploys the static site from the repository root.
+## Run locally
+Serve the repository root with any static web server. Three.js is loaded as an ES module from jsDelivr.
+
+GitHub Actions deploys the site to GitHub Pages.
