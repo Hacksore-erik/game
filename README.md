@@ -1,27 +1,18 @@
-# TRAFFIC MASTER — 3D City Control
+# TRAFFIC MASTER — CITY COMMAND
+Mobile-first 3D traffic management game built with Three.js.
 
-A touch-first browser traffic-management game built with Three.js.
+## Objective
+Guide 40 vehicles through the intersection before the 3-minute timer expires.
 
-## Run locally
-Serve this folder over HTTP (ES modules do not run reliably from file://):
+## Controls
+- AUTO: automatic traffic light cycle.
+- NORTH–SOUTH / EAST–WEST: manually open one direction.
+- PRIORITY: spend 300 rubles to activate faster signal cycling for a short period.
+- Pause/resume from the top-right button.
+- Drag one finger to orbit the camera; pinch with two fingers to zoom.
+- NIGHT toggles the city lighting.
 
-```bash
-python3 -m http.server 8000
-```
+## Game loop
+Vehicles spawn in separated directional lanes, brake at red lights and maintain following distance. Vehicles leaving the city increase score and budget. Long queues reduce reputation. Reach 40 vehicles before time expires.
 
-Open http://localhost:8000.
-
-## Touch controls
-- Tap **Start Operation** to begin the simulation.
-- Tap a 3D traffic-light lens to give green to that direction.
-- Use the on-screen phase controls to switch North–South / East–West.
-- Tap **Auto** for automatic phase cycling; **Adaptive** shortens phases.
-- Drag the 3D scene to orbit the camera; pinch with two fingers to zoom.
-- Pause and night mode are available in the HUD.
-
-## Deploy
-Enable **Settings → Pages → Build and deployment → GitHub Actions**. The workflow deploys on pushes to main.
-
-## Stack
-Three.js 0.160, native JavaScript modules, procedural 3D city and vehicle meshes.
-This is a playable prototype foundation, not a finished AAA production. Dedicated art assets, richer vehicle AI (turns, lane changes and yielding), audio, saved progression, additional levels and broad device QA remain future production work.
+Three.js is loaded from jsDelivr using the import map in index.html. GitHub Actions deploys the site to GitHub Pages.

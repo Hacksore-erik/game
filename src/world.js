@@ -1,47 +1,13 @@
 import * as THREE from 'three';
-const mat=(color,roughness=.82,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+const M=(c,r=.82,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
 export class CityWorld{
- constructor(scene){this.scene=scene;this.signals=[];this.makeGround();this.makeRoadNetwork();this.makeDistrict();this.makeStreetFurniture();this.makeSignals()}
- box(w,h,d,m,x,y,z,cast=true){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;this.scene.add(o);return o}
- makeGround(){const ground=new THREE.Mesh(new THREE.PlaneGeometry(260,260),mat(0x788b75));ground.rotation.x=-Math.PI/2;ground.position.y=-.22;ground.receiveShadow=true;this.scene.add(ground);const island=mat(0x87967d);for(const[x,z]of[[-29,-29],[29,-29],[-29,29],[29,29],[-68,-29],[68,-29],[-68,29],[68,29]])this.box(27,.12,27,island,x,-.13,z,false)}
- makeRoadNetwork(){
-  const asphalt=mat(0x30383a),curb=mat(0xb9b7a9),white=mat(0xe9e6d9),yellow=mat(0xe6bd67),side=mat(0x9da99a);
-  this.box(24,.2,190,asphalt,0,-.02,0);this.box(190,.2,24,asphalt,0,-.02,0);
-  for(const s of [-1,1]){this.box(1.3,.24,190,curb,s*12.65,-.01,0);this.box(190,.24,1.3,curb,0,-.01,s*12.65)}
-  // Lane separators: dashed white lines; double yellow center lines.
-  for(let z=-91;z<91;z+=7){if(Math.abs(z)<17)continue;this.box(.13,.025,3.2,white,0,.105,z,false)}
-  for(let x=-91;x<91;x+=7){if(Math.abs(x)<17)continue;this.box(3.2,.025,.13,white,x,.105,0,false)}
-  for(const x of [-.22,.22])this.box(.12,.03,190,yellow,x,.11,0,false);
-  for(const z of [-.22,.22])this.box(190,.03,.12,yellow,0,.11,z,false);
-  // Crosswalks and stop bars on all approaches.
-  for(const s of [-1,1])for(let i=-5;i<=5;i++){
-   this.box(.72,.035,3.4,white,i*1.35,.13,s*16.8,false);
-   this.box(3.4,.035,.72,white,s*16.8,.13,i*1.35,false);
-  }
-  for(const s of [-1,1]){this.box(9,.04,.42,white,0,.14,s*14,false);this.box(.42,.04,9,white,s*14,.14,0,false)}
-  // Side streets and sidewalks.
-  for(const x of [-43,43]){this.box(10,.16,190,asphalt,x,-.02,0);this.box(1,.22,190,curb,x-5.5,0,0,false);this.box(1,.22,190,curb,x+5.5,0,0,false)}
-  for(const z of [-43,43]){this.box(190,.16,10,asphalt,0,-.02,z);this.box(190,.22,1,curb,0,0,z-5.5,false);this.box(190,.22,1,curb,0,0,z+5.5,false)}
-  // Green medians / planted corners frame the junction.
-  for(const[x,z]of[[-17,-17],[17,-17],[-17,17],[17,17]]){this.box(5,.25,5,side,x,.03,z,false);this.box(3.8,.12,3.8,mat(0x66805c),x,.22,z,false)}
- }
- makeDistrict(){
-  const facade=[0xbab5a8,0xa7aaa0,0xc3b9a7,0x939f99,0xc9c0af,0x9ca9a2].map(c=>mat(c)),windows=mat(0x547579,.28,.18),roof=mat(0x69716a);
-  const blocks=[[-29,-29,21,21,23],[-68,-29,25,24,30],[29,-29,21,21,31],[68,-29,25,24,19],[-29,29,21,21,28],[-68,29,25,24,18],[29,29,21,21,35],[68,29,25,24,25],[-29,-70,21,23,16],[29,-70,21,23,21],[-29,70,21,23,24],[29,70,21,23,17]];
-  blocks.forEach((b,index)=>{const[x,z,w,d,h]=b;this.box(w,h,d,facade[index%facade.length],x,h/2,z);this.box(w+.4,.38,d+.4,roof,x,h+.19,z,false);const cols=Math.floor(w/3.2),floors=Math.floor(h/3.2);for(let f=0;f<floors;f++)for(let c=0;c<cols;c++){const xx=x-w/2+1.5+c*3,yy=1.5+f*3;for(const side of [-1,1]){const win=new THREE.Mesh(new THREE.BoxGeometry(1.05,1.3,.07),windows);win.position.set(xx,yy,z+side*(d/2+.045));this.scene.add(win)}}});
- }
- tree(x,z,s=1){const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.15*s,.23*s,1.8*s,8),mat(0x70543a));trunk.position.set(x,.9*s,z);this.scene.add(trunk);const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.2*s,2),mat(0x52744d));crown.position.set(x,2.35*s,z);crown.castShadow=true;this.scene.add(crown)}
- makeStreetFurniture(){for(let x=-80;x<=80;x+=9){if(Math.abs(x)<17)continue;this.tree(x,16,.8);this.tree(x,-16,.8)}for(let z=-80;z<=80;z+=9){if(Math.abs(z)<17)continue;this.tree(16,z,.8);this.tree(-16,z,.8)}}
- makeSignals(){
-  const pole=mat(0x202827,.5,.25),housing=mat(0x151d1c,.4,.2),red=new THREE.MeshStandardMaterial({color:0xff493f,emissive:0xff231b,emissiveIntensity:.1}),amber=new THREE.MeshStandardMaterial({color:0xffc34d,emissive:0xff9d20,emissiveIntensity:.1}),green=new THREE.MeshStandardMaterial({color:0x50ed91,emissive:0x16c96b,emissiveIntensity:.1});
-  for(const[x,z,axis]of[[-9,-15,'ns'],[9,15,'ns'],[15,-9,'ew'],[-15,9,'ew']]){
-   const p=new THREE.Mesh(new THREE.CylinderGeometry(.13,.18,4.6,10),pole);p.position.set(x,2.3,z);p.castShadow=true;this.scene.add(p);
-   const arm=new THREE.Mesh(new THREE.BoxGeometry(1.5,.13,.13),pole);arm.position.set(x+(axis==='ns'?.5:0),4.45,z+(axis==='ew'?.5:0));this.scene.add(arm);
-   const h=new THREE.Mesh(new THREE.BoxGeometry(.92,2.35,.78),housing);h.position.set(x,4.65,z);h.castShadow=true;this.scene.add(h);
-   const bulbs=[red,amber,green].map((m,i)=>{const b=new THREE.Mesh(new THREE.SphereGeometry(.27,20,16),m.clone());b.position.set(x,5.35-i*.7,z+.405);this.scene.add(b);return b});
-   const visor=new THREE.Mesh(new THREE.BoxGeometry(1.08,.12,.95),pole);visor.position.set(x,5.92,z+.4);this.scene.add(visor);
-   this.signals.push({x,z,axis,bulbs});
-  }this.setPhases(true,false)
- }
- setPhases(ns,ew){for(const s of this.signals){const go=s.axis==='ns'?ns:ew;s.bulbs.forEach((b,i)=>{const on=i===(go?2:0);b.material.emissiveIntensity=on?2.1:.04;b.material.color.set(on?(go?0x63ed92:0xff5147):0x303735)})}}
+ constructor(scene){this.scene=scene;this.signals=[];this.makeGround();this.makeRoads();this.makeBuildings();this.makeDetails();this.makeSignals()}
+ box(w,h,d,mat,x,y,z,cast=true){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;this.scene.add(o);return o}
+ makeGround(){const g=new THREE.Mesh(new THREE.PlaneGeometry(280,280),M(0x75876f));g.rotation.x=-Math.PI/2;g.position.y=-.3;g.receiveShadow=true;this.scene.add(g);const grid=new THREE.GridHelper(260,52,0x82947c,0x82947c);grid.position.y=-.27;grid.material.transparent=true;grid.material.opacity=.16;this.scene.add(grid)}
+ makeRoads(){const road=M(0x30383a),sidewalk=M(0xc0bdae),line=M(0xe6e3d8),yellow=M(0xe8c16f),grass=M(0x829478);this.box(26,.22,190,road,0,-.05,0);this.box(190,.22,26,road,0,-.05,0);for(const s of [-1,1]){this.box(1.2,.25,190,sidewalk,s*13.4,-.01,0);this.box(190,.25,1.2,sidewalk,0,-.01,s*13.4)}for(const x of [-.22,.22])this.box(.12,.03,190,yellow,x,.09,0,false);for(const z of [-.22,.22])this.box(190,.03,.12,yellow,0,.09,z,false);for(let p=-90;p<90;p+=7){if(Math.abs(p)<17)continue;this.box(.13,.025,3,line,0,.105,p,false);this.box(3,.025,.13,line,p,.105,0,false)}for(const s of [-1,1])for(let i=-5;i<=5;i++){this.box(.7,.035,3.2,line,i*1.35,.13,s*17,false);this.box(3.2,.035,.7,line,s*17,.13,i*1.35,false)}for(const s of [-1,1]){this.box(9,.04,.45,line,0,.14,s*14.1,false);this.box(.45,.04,9,line,s*14.1,.14,0,false)}for(const[x,z]of[[-18,-18],[18,-18],[-18,18],[18,18]]){this.box(5,.25,5,sidewalk,x,.04,z,false);this.box(3.8,.18,3.8,grass,x,.25,z,false)}for(const x of [-47,47])this.box(10,.16,190,road,x,-.06,0);for(const z of [-47,47])this.box(190,.16,10,road,0,-.06,z)}
+ makeBuildings(){const facades=[0xbab5a8,0x9ca99e,0xc6bba8,0x8e9d96,0xcac1b2,0xa8aaa0].map(M),glass=M(0x55787b,.25,.18),roof=M(0x606d65),dark=M(0x38443e);const blocks=[[-31,-31,22,22,25],[-70,-31,27,25,33],[31,-31,22,22,30],[70,-31,27,25,21],[-31,31,22,22,29],[-70,31,27,25,19],[31,31,22,22,37],[70,31,27,25,27],[-31,-72,22,24,18],[31,-72,22,24,24],[-31,72,22,24,26],[31,72,22,24,20]];blocks.forEach(([x,z,w,d,h],n)=>{this.box(w,h,d,facades[n%facades.length],x,h/2,z);this.box(w+.5,.5,d+.5,roof,x,h+.25,z,false);const cols=Math.floor(w/3.3),floors=Math.floor(h/3.4);for(let f=0;f<floors;f++)for(let c=0;c<cols;c++){const xx=x-w/2+1.6+c*3.2,yy=2+f*3.2;for(const side of [-1,1]){const win=new THREE.Mesh(new THREE.BoxGeometry(1.15,1.35,.08),glass);win.position.set(xx,yy,z+side*(d/2+.05));this.scene.add(win)}}this.box(2,.6,1.7,dark,x-w*.25,h+.6,z,false);this.box(2,.6,1.7,dark,x+w*.25,h+.6,z,false)})}
+ tree(x,z){const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.13,.2,1.5,8),M(0x70543a));trunk.position.set(x,.75,z);this.scene.add(trunk);const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.05,2),M(0x52754d));crown.position.set(x,2,z);crown.castShadow=true;this.scene.add(crown)}
+ makeDetails(){for(let x=-85;x<=85;x+=11){if(Math.abs(x)<20)continue;this.tree(x,16);this.tree(x,-16)}for(let z=-85;z<=85;z+=11){if(Math.abs(z)<20)continue;this.tree(16,z);this.tree(-16,z)}const pole=M(0x26312d),lamp=new THREE.PointLight(0xffdca0,.7,14);for(const[x,z]of[[-20,-20],[20,-20],[-20,20],[20,20]]){const p=new THREE.Mesh(new THREE.CylinderGeometry(.1,.14,4.2,8),pole);p.position.set(x,2.1,z);this.scene.add(p);const bulb=new THREE.Mesh(new THREE.SphereGeometry(.18,12,10),M(0xffe6b5,.2));bulb.position.set(x,4.2,z);this.scene.add(bulb);const l=lamp.clone();l.position.set(x,4.1,z);this.scene.add(l)}}
+ makeSignals(){const pole=M(0x202827,.5,.25),housing=M(0x141c1a,.4,.2),colors=[0xff5148,0xffc34d,0x55ec91];for(const[x,z,axis]of[[-9,-15,'ns'],[9,15,'ns'],[15,-9,'ew'],[-15,9,'ew']]){const p=new THREE.Mesh(new THREE.CylinderGeometry(.13,.18,4.5,10),pole);p.position.set(x,2.25,z);this.scene.add(p);const body=new THREE.Mesh(new THREE.BoxGeometry(.92,2.45,.78),housing);body.position.set(x,4.65,z);this.scene.add(body);const bulbs=[];colors.forEach((c,i)=>{const m=new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.05});const b=new THREE.Mesh(new THREE.SphereGeometry(.26,18,14),m);b.position.set(x,5.35-i*.7,z+.41);this.scene.add(b);bulbs.push(b)});this.signals.push({x,z,axis,bulbs})}this.setPhases(true,false)}
+ setPhases(ns,ew){for(const s of this.signals){const green=s.axis==='ns'?ns:ew;s.bulbs.forEach((b,i)=>{const on=i===(green?2:0);b.material.emissiveIntensity=on?2:.04;b.material.color.set(on?(green?0x62ef98:0xff5148):0x343a36)})}}
 }
