@@ -1,20 +1,34 @@
 # TRAFFIC COMMAND — CITY UNDER CONTROL
 
-A mobile-first 3D traffic-control strategy game for iPhone Safari, iPad and desktop browsers. Built with Three.js/WebGL and native HTML/CSS/JavaScript.
+A mobile-first 3D traffic-management strategy game built with Three.js, HTML, CSS and JavaScript. Designed for iPhone Safari, iPad and desktop browsers.
 
 ## Play
-Open the GitHub Pages deployment or serve the repository as static files. Three.js is loaded as an ES modules from jsDelivr; no build step or app installation is required.
+Open the GitHub Pages site after deployment. Start the shift and manage a connected four-junction city district.
 
 ## Controls
-- **AUTO** — automatically alternate safe opposing traffic phases.
-- **СЕВЕР — ЮГ / ВОСТОК — ЗАПАД** — request a direction; the controller applies an all-red clearance interval before switching.
-- **ПРИОРИТЕТ** — spend budget on a temporary faster traffic cycle.
-- **Ⅱ / ▶** — pause and resume the operation.
-- **☾ НОЧЬ** — toggle city lighting and vehicle headlights.
-- Drag to orbit the 3D scene; pinch to zoom.
+- Tap a junction in the network list or on the map to select it.
+- Select **North–South** or **East–West** to request a signal phase. The system inserts an all-red clearance interval before switching, preventing conflicting directions from receiving green simultaneously.
+- Enable/disable adaptive traffic control independently for each intersection.
+- Activate **Green Corridor** to give emergency vehicles temporary priority.
+- Drag to orbit the 3D city, pinch to zoom, double-tap to focus.
+- Switch weather, day/night and traffic-density map layers.
+- Pause/resume the shift at any time.
 
-## Simulation
-Vehicles have different dimensions and speeds (cars, buses and trucks), accelerate and brake smoothly, keep lane spacing, obey the signal phases, and form queues. The mission tracks throughput, queue size, score, budget and dispatcher reputation. The 3D environment includes detailed road markings, buildings, street furniture, trees, traffic signals, window lighting and dynamic headlights.
+## Simulation systems
+- Four connected traffic intersections, independent signal phases and adaptive timing.
+- Vehicle agents with individual dimensions, acceleration, cruising speed, braking and lane spacing. Cars, taxis, trucks, buses, motorcycles and emergency vehicles.
+- Stop-line logic tied to each selected intersection's live signal phase.
+- Dynamic queues, throughput, speed, congestion and dispatcher rating.
+- Incident events for breakdowns, road works and signal faults.
+- Shift objective, score, operating budget, rating and results report.
+- City blocks, road markings, buildings with window grids, street trees, lamps, signal heads and vehicle lighting.
+- Weather and day/night presentation modes.
 
-## Technology
-Three.js 0.160 ES modules, WebGL renderer, shadow mapping, adaptive pixel ratio and touch Pointer Events. GitHub Pages can publish the static repository from the root directory.
+## Technology and deployment
+- Three.js ES module loaded from jsDelivr.
+- No build step, package installation or server required.
+- Static deployment through GitHub Pages using the included Actions workflow.
+- Rendering pixel ratio and shadow quality are reduced on mobile devices.
+
+## Notes
+The current release is a playable vertical slice with a four-node district and live agent traffic simulation. Models are procedural browser assets, not scanned or photorealistic AAA vehicle/building assets. Further releases can add lane-level path routing, pedestrian simulation, richer collision avoidance, audio, authored vehicle models, LODs and larger city maps.
