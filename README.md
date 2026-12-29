@@ -1,24 +1,28 @@
-# HURACÁN — NIGHT DRIVE
+# HURACÁN — NIGHT RUN
 
-A mobile-first 3D driving game featuring a procedural Lamborghini Huracán-inspired supercar, built with Three.js.
+Mobile-first browser driving game built with Three.js.
+
+## Real vehicle asset
+The player car is a textured GLB model of the **2019 Lamborghini Huracán EVO**, loaded at runtime from the public supercar3D/supercar_3D_asssets repository:
+- Original asset creator: **Galaxy Car Showroom**
+- Original model page: https://skfb.ly/pBZKS
+- License: **Creative Commons Attribution 4.0 (CC BY 4.0)**
+- Runtime asset: https://raw.githubusercontent.com/supercar3d/supercar_3D_asssets/main/basic/lamborghini/huracan/huracan.glb
+
+The asset attribution is also shown in the in-game HUD. This project is independent and is not affiliated with Automobili Lamborghini S.p.A.
 
 ## Play
-Deploy with GitHub Pages. Open the published site in Safari on iPhone.
+Deploy with GitHub Pages and open in Safari on iPhone.
 
-## iPhone controls
-- Hold **THROTTLE** to accelerate.
-- Hold **BRAKE** to slow down.
-- Hold left/right steering pads to steer.
-- Drag on the 3D scene to orbit the chase camera.
-- Pinch the scene to adjust camera distance.
-- Pause and resume with the top-right button.
+## Controls
+- Hold THROTTLE to accelerate.
+- Hold BRAKE to slow down.
+- Tap and hold left/right controls, or drag horizontally on the scene to steer.
+- NITRO gives a temporary speed boost.
+- Top-right button pauses/resumes.
 
-## Included
-- Three.js real-time 3D renderer, shadows, tone mapping and fog.
-- Custom procedural low-slung Huracán-inspired yellow supercar with glass, angular body, intakes, alloy wheels, lighting and rear wing.
-- Road environment, roadside architecture, trees, street lights and moving traffic.
-- Touch-first responsive HUD with speedometer, RPM, distance, gear and throttle/brake/steer controls.
+## Technical
+- Three.js WebGL renderer with ACES tone mapping, shadows and fog.
+- Real external GLB vehicle mesh and materials; no procedural car body.
+- Mobile-safe viewport, touch controls and responsive HUD.
 - No build step; static GitHub Pages deployment.
-
-## Note
-The car is procedurally modelled from geometry, guided by the supplied visual references. It is not a licensed factory CAD mesh or photogrammetry asset. The driving feel is an arcade-style continuous road experience; future iterations can add full track spline routing, advanced tire physics, collision damage, audio, licensed assets and detailed vehicle interiors.
