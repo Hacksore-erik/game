@@ -7,3 +7,7 @@ canvas{filter:saturate(1.16) contrast(1.08) brightness(1.035)}
 .topbar{background:linear-gradient(180deg,#07121de8,transparent)}
 .mission-card,.signal-card,.bottom-panel{backdrop-filter:blur(26px) saturate(1.45);-webkit-backdrop-filter:blur(26px) saturate(1.45)}
 @media(max-width:650px){canvas{filter:saturate(1.12) contrast(1.06)}}
+
+/* CITY COMMAND 4.0 — live traffic forecast */
+.forecast-line{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:7px;letter-spacing:.7px;color:#aebbb1}.forecast-line b{font:600 12px 'Space Grotesk';color:var(--gold)}
+@media(max-width:650px){.forecast-line{font-size:5.5px;margin-top:8px;padding-top:7px}.forecast-line b{font-size:10px}}
