@@ -1,27 +1,20 @@
-# TRAFFIC COMMAND — CITY UNDER CONTROL
+# TRAFFIC MASTER — CITY COMMAND
 
-Mobile-first 3D traffic-control strategy game built with Three.js.
+A mobile-first Three.js traffic-control strategy game for iPhone browsers.
 
-## Gameplay
-Manage North–South and East–West traffic phases to guide 40 vehicles through a busy city intersection before the three-minute shift ends. Cars, buses and trucks have different dimensions and speeds, follow lane spacing, brake at red lights and build queues when capacity is exceeded.
+## Play
+Tap **Начать операцию** and guide 40 vehicles through the intersection before the 3-minute timer expires.
 
 ## Controls
-- **AUTO** — automatic signal cycle.
-- **NORTH–SOUTH / EAST–WEST** — manually open one direction.
-- **PRIORITY** — spend ₽300 for a short faster adaptive signal cycle.
-- **Pause** — pause or resume the shift.
-- **NIGHT** — toggle city lighting and headlights.
-- Drag one finger to orbit the camera; pinch with two fingers to zoom.
+- **AUTO** — automatically alternate safe traffic phases.
+- **СЕВЕР — ЮГ / ВОСТОК — ЗАПАД** — manually open one pair of opposing approaches. A short all-red clearance interval is applied before switching.
+- **ПРИОРИТЕТ** — spend ₽300 for a temporary faster traffic cycle.
+- **Ⅱ / ▶** — pause and resume.
+- **☾ НОЧЬ** — toggle city lighting and headlights.
+- Drag on the 3D scene to orbit; pinch to zoom.
 
-## Systems
-- Real-time vehicle simulation and lane-following.
-- Different vehicle classes: cars, buses and trucks.
-- Rush-hour waves that temporarily increase arrivals.
-- Queue, throughput, reputation, score and budget.
-- Live two-minute queue forecast.
-- 3D city, traffic signals, building windows, street furniture, headlights and shadows.
+## Simulation
+Vehicles accelerate and brake smoothly, keep lane spacing, obey signal phases, and queue naturally. Includes cars, buses and trucks, dynamic headlights, day/night lighting, and a timed mission with budget, score, reputation and queue metrics.
 
-## Run locally
-Serve the repository root with any static web server. Three.js is loaded as an ES module from jsDelivr.
-
-GitHub Actions deploys the site to GitHub Pages.
+## Tech
+Three.js ES modules load from jsDelivr. No build step is required. GitHub Pages deploys the static site from the repository root.
