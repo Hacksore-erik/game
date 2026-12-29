@@ -1,72 +1,15 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#0b1218">
-<meta name="description" content="Traffic Command: City Under Control — 3D traffic management strategy">
-<title>TRAFFIC COMMAND — CITY UNDER CONTROL</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./src/style.css">
-</head>
-<body>
-<div id="game"></div>
-<div class="vignette"></div>
-<header class="topbar">
-  <div class="brand"><div class="brand-icon"><span>TC</span><i></i></div><div><strong>TRAFFIC<span>COMMAND</span></strong><small>CITY OPERATIONS / MOSCOW DISTRICT</small></div></div>
-  <div class="top-metrics">
-    <div><small>ПРОПУСКНАЯ СПОСОБНОСТЬ</small><b id="throughput">— <em>авт/мин</em></b></div>
-    <div><small>СРЕДНЯЯ СКОРОСТЬ</small><b id="speed">— <em>км/ч</em></b></div>
-    <div><small>ИНДЕКС ПРОБКИ</small><b id="congestion">—</b></div>
-  </div>
-  <div class="header-actions"><div class="live"><i></i> LIVE</div><button id="pause" class="round-btn" aria-label="Пауза">Ⅱ</button></div>
-</header>
-<aside class="mission glass">
-  <div class="eyebrow"><span class="pulse"></span> ОПЕРАЦИЯ 01 <span class="divider">/</span> ОБУЧЕНИЕ</div>
-  <h1>Город должен<br><i>двигаться.</i></h1>
-  <p>Управляй сигналами, балансируй потоки и не дай центру встать.</p>
-  <div class="objective"><div><small>ЦЕЛЬ ОПЕРАЦИИ</small><b><span id="delivered">0</span><small> / 120 АВТОМОБИЛЕЙ</small></b></div><div class="progress"><i id="progress"></i></div></div>
-  <div class="mission-stats"><div><small>В СЕТИ</small><b id="active">0</b></div><div><small>В ОЧЕРЕДИ</small><b id="queued">0</b></div><div><small>ИНЦИДЕНТЫ</small><b id="incidents">0</b></div></div>
-  <div class="mission-time"><span>ВРЕМЯ СМЕНЫ</span><b id="clock">08:00</b></div>
-</aside>
-<aside class="network-panel glass">
- <div class="panel-title"><span>СЕТЬ ПЕРЕКРЁСТКОВ</span><small id="network-count">04 УЗЛА</small></div>
- <div id="junction-list" class="junction-list"></div>
- <div class="legend"><span><i class="free"></i> СВОБОДНО</span><span><i class="dense"></i> ПЛОТНО</span><span><i class="jam"></i> ЗАТОР</span></div>
-</aside>
-<aside class="event-card glass" id="event-card">
- <div class="event-icon">◈</div><div><small>СИСТЕМА СОБЫТИЙ</small><b id="event-title">Сеть работает штатно</b><p id="event-copy">Ожидание городских инцидентов.</p></div>
-</aside>
-<div class="map-hint"><span class="dot"></span> НАЖМИ НА УЗЕЛ, ЧТОБЫ УПРАВЛЯТЬ СИГНАЛАМИ</div>
-<section class="command glass">
- <div class="command-head"><div><small>ЦЕНТР УПРАВЛЕНИЯ</small><h2 id="selected-name">Площадь Центральная</h2></div><div class="phase-pill" id="phase-pill"><i></i><span>ФАЗА СЕВЕР — ЮГ</span></div></div>
- <div class="signal-controls">
-  <button class="phase-btn" id="phase-ns"><span class="arrow">↕</span><span><b>СЕВЕР — ЮГ</b><small id="ns-state">ЗЕЛЁНЫЙ СИГНАЛ</small></span><i class="lamp green" id="ns-lamp"></i></button>
-  <button class="phase-btn" id="phase-ew"><span class="arrow">↔</span><span><b>ВОСТОК — ЗАПАД</b><small id="ew-state">КРАСНЫЙ СИГНАЛ</small></span><i class="lamp red" id="ew-lamp"></i></button>
-  <button class="phase-btn utility" id="auto"><span class="arrow">⟳</span><span><b>АДАПТИВНЫЙ РЕЖИМ</b><small id="auto-state">ВКЛЮЧЁН</small></span><i class="toggle on" id="auto-toggle"></i></button>
- </div>
- <div class="command-foot"><div class="priority-copy"><span>⚡</span><div><b>ЗЕЛЁНЫЙ КОРИДОР</b><small id="priority-copy">Приоритет спецтранспорту · $450</small></div></div><button id="priority" class="priority-btn">АКТИВИРОВАТЬ <span>→</span></button></div>
-</section>
-<div class="right-tools">
- <button id="weather" class="tool glass"><span>☀</span><b>ЯСНО</b><small>ПОГОДА</small></button>
- <button id="time" class="tool glass"><span>◷</span><b>ДЕНЬ</b><small>ВРЕМЯ</small></button>
- <button id="traffic" class="tool glass"><span>◉</span><b>ПОТОКИ</b><small>СЛОЙ КАРТЫ</small></button>
-</div>
-<div class="bottom-hud"><div><small>БЮДЖЕТ</small><b id="budget">$ 12,500</b></div><div><small>РЕЙТИНГ ДИСПЕТЧЕРА</small><b id="rating">A <span>96%</span></b></div><div><small>ЭФФЕКТИВНОСТЬ СЕТИ</small><b id="efficiency">94%</b></div><button id="sound" class="round-btn">♫</button></div>
-<div id="toast" class="toast"></div>
-<div id="overlay" class="overlay">
- <div class="intro glass">
-  <div class="intro-kicker"><span>TC</span> CITY OPERATIONS PLATFORM <i></i> BUILD 01.0</div>
-  <div class="intro-art"><div class="art-grid"></div><div class="art-ring r1"></div><div class="art-ring r2"></div><div class="art-cross"><i></i><i></i><i></i><i></i></div><div class="art-label">55°45' N<br>37°37' E</div><div class="art-status">URBAN MOBILITY // ONLINE</div></div>
-  <div class="intro-content"><div class="eyebrow">ТВОЙ ГОРОД. ТВОИ РЕШЕНИЯ.</div><h2>TRAFFIC<br><em>COMMAND.</em></h2><p>Ты — центральный диспетчер транспортной сети. Каждое решение меняет ритм города. Разгрузи перекрёстки, проведи спецтранспорт и сохрани движение.</p>
-   <div class="intro-facts"><div><b>04</b><small>ПЕРЕКРЁСТКА</small></div><div><b>120+</b><small>АВТОМОБИЛЕЙ</small></div><div><b>08:00</b><small>ЧАСОВ СМЕНЫ</small></div></div>
-   <button id="start" class="start-btn">НАЧАТЬ ДЕЖУРСТВО <span>↗</span></button>
-   <small class="controls-note">СЕНСОРНОЕ УПРАВЛЕНИЕ · ПОВОРОТ КАМЕРЫ · PINCH-МАСШТАБИРОВАНИЕ</small>
-  </div>
- </div>
-</div>
-<div id="result" class="overlay hidden"><div class="result-panel glass"><div class="eyebrow">ОТЧЁТ ДЕЖУРНОЙ СМЕНЫ</div><h2 id="result-title">Смена завершена</h2><p id="result-copy"></p><div class="result-number" id="result-score">0</div><div class="result-caption">ИНДЕКС РАБОТЫ ДИСПЕТЧЕРА</div><button id="restart" class="start-btn">НОВАЯ СМЕНА <span>↻</span></button></div></div>
-<script type="module" src="./src/main.js"></script>
-</body></html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#090b0e"><title>HURACÁN — NIGHT DRIVE</title><meta name="description" content="Mobile 3D Lamborghini Huracán driving experience">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="./src/style.css"></head><body>
+<div id="game"></div><div class="screenfx"></div>
+<div class="top-hud"><div class="brand"><span class="brand-mark">H</span><div><b>HURACÁN</b><small>PERFORMANCE DRIVE</small></div></div><div class="drive-info"><span id="drive-mode">SPORT</span><i></i><span id="gear">1</span></div><button id="pause" class="icon-btn" aria-label="Пауза">Ⅱ</button></div>
+<div class="left-hud"><div class="speedbox"><div class="speedline"><strong id="speed">000</strong><small>KM/H</small></div><div class="speedbar"><i id="speedbar"></i></div></div><div class="telemetry"><div><small>RPM</small><b id="rpm">1200</b></div><div><small>DISTANCE</small><b id="distance">0.00 <em>KM</em></b></div></div></div>
+<div class="right-hud"><div class="route-pill"><span class="route-dot"></span><div><small>ROUTE</small><b>COASTAL HIGHWAY</b></div></div><div class="weather-pill"><span>☀</span><div><small>CONDITIONS</small><b id="weather">CLEAR · 22°C</b></div></div></div>
+<div class="bottom-hud"><div class="vehicle-name"><small>YOUR MACHINE</small><b>LAMBORGHINI <i>HURACÁN</i></b><span>V10 · NATURALLY ASPIRATED · AWD</span></div><div class="controls"><div class="steer-wrap"><button id="left" class="control steer" aria-label="Влево"><span>‹</span></button><button id="right" class="control steer" aria-label="Вправо"><span>›</span></button></div><div class="pedals"><button id="brake" class="control brake"><span>Ⅱ</span><small>BRAKE</small></button><button id="gas" class="control gas"><span>»</span><small>THROTTLE</small></button></div></div></div>
+<div class="center-message" id="message"><b>READY TO DRIVE</b><span>Нажми на газ, чтобы начать</span></div>
+<div id="pause-screen" class="modal hidden"><div class="modal-panel"><small>DRIVING SESSION</small><h1>PAUSED<span>.</span></h1><p>Двигатель ждёт твоей команды.</p><button id="resume" class="primary">ПРОДОЛЖИТЬ <span>↗</span></button><button id="reset" class="secondary">ПЕРЕЗАПУСТИТЬ ЗАЕЗД</button></div></div>
+<div class="touch-help" id="help"><span>◀</span> РУЛИ <i>·</i> ГАЗ И ТОРМОЗ СПРАВА <span>▶</span></div>
+<script type="module" src="./src/main.js"></script></body></html>

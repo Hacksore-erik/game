@@ -1,34 +1,24 @@
-# TRAFFIC COMMAND — CITY UNDER CONTROL
+# HURACÁN — NIGHT DRIVE
 
-A mobile-first 3D traffic-management strategy game built with Three.js, HTML, CSS and JavaScript. Designed for iPhone Safari, iPad and desktop browsers.
+A mobile-first 3D driving game featuring a procedural Lamborghini Huracán-inspired supercar, built with Three.js.
 
 ## Play
-Open the GitHub Pages site after deployment. Start the shift and manage a connected four-junction city district.
+Deploy with GitHub Pages. Open the published site in Safari on iPhone.
 
-## Controls
-- Tap a junction in the network list or on the map to select it.
-- Select **North–South** or **East–West** to request a signal phase. The system inserts an all-red clearance interval before switching, preventing conflicting directions from receiving green simultaneously.
-- Enable/disable adaptive traffic control independently for each intersection.
-- Activate **Green Corridor** to give emergency vehicles temporary priority.
-- Drag to orbit the 3D city, pinch to zoom, double-tap to focus.
-- Switch weather, day/night and traffic-density map layers.
-- Pause/resume the shift at any time.
+## iPhone controls
+- Hold **THROTTLE** to accelerate.
+- Hold **BRAKE** to slow down.
+- Hold left/right steering pads to steer.
+- Drag on the 3D scene to orbit the chase camera.
+- Pinch the scene to adjust camera distance.
+- Pause and resume with the top-right button.
 
-## Simulation systems
-- Four connected traffic intersections, independent signal phases and adaptive timing.
-- Vehicle agents with individual dimensions, acceleration, cruising speed, braking and lane spacing. Cars, taxis, trucks, buses, motorcycles and emergency vehicles.
-- Stop-line logic tied to each selected intersection's live signal phase.
-- Dynamic queues, throughput, speed, congestion and dispatcher rating.
-- Incident events for breakdowns, road works and signal faults.
-- Shift objective, score, operating budget, rating and results report.
-- City blocks, road markings, buildings with window grids, street trees, lamps, signal heads and vehicle lighting.
-- Weather and day/night presentation modes.
+## Included
+- Three.js real-time 3D renderer, shadows, tone mapping and fog.
+- Custom procedural low-slung Huracán-inspired yellow supercar with glass, angular body, intakes, alloy wheels, lighting and rear wing.
+- Road environment, roadside architecture, trees, street lights and moving traffic.
+- Touch-first responsive HUD with speedometer, RPM, distance, gear and throttle/brake/steer controls.
+- No build step; static GitHub Pages deployment.
 
-## Technology and deployment
-- Three.js ES module loaded from jsDelivr.
-- No build step, package installation or server required.
-- Static deployment through GitHub Pages using the included Actions workflow.
-- Rendering pixel ratio and shadow quality are reduced on mobile devices.
-
-## Notes
-The current release is a playable vertical slice with a four-node district and live agent traffic simulation. Models are procedural browser assets, not scanned or photorealistic AAA vehicle/building assets. Further releases can add lane-level path routing, pedestrian simulation, richer collision avoidance, audio, authored vehicle models, LODs and larger city maps.
+## Note
+The car is procedurally modelled from geometry, guided by the supplied visual references. It is not a licensed factory CAD mesh or photogrammetry asset. The driving feel is an arcade-style continuous road experience; future iterations can add full track spline routing, advanced tire physics, collision damage, audio, licensed assets and detailed vehicle interiors.
