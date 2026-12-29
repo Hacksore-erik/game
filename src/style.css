@@ -8,3 +8,46 @@
 .start-screen{position:fixed;inset:0;z-index:10;background:linear-gradient(100deg,#101916f2,#10191673 75%,#10191699);display:flex;align-items:center;padding:8vw}.start-copy{position:relative;z-index:2;max-width:470px}.start-kicker{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:800}.start-title{font:700 clamp(64px,10vw,112px)/.79 'Space Grotesk';letter-spacing:-8px;margin:25px 0}.start-title b{color:var(--gold)}.start-copy p{font-size:15px;line-height:1.6;color:#d0d8d1}.start-copy button,.result button{margin-top:24px;padding:16px 21px;border:0;border-radius:5px;background:var(--gold);color:#171d18;font-size:10px;font-weight:800;letter-spacing:1.3px}.start-copy button span{font-size:17px;margin-left:20px}.start-copy>small{display:block;margin-top:45px;color:#b3beb5;font-size:8px;letter-spacing:2px}.start-shade{position:absolute;inset:0;background:radial-gradient(ellipse at 68% 47%,transparent 0,transparent 30%,#101916a8 80%);pointer-events:none}
 .result{position:fixed;z-index:12;inset:0;background:#101916b9;display:grid;place-items:center}.result>div{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:30px;width:min(380px,90vw)}.result small{color:var(--gold);letter-spacing:2px}.result h2{font:600 38px/1 'Space Grotesk'}.result p{font-size:12px;color:#c2ccc4}.hidden{display:none!important}
 @media(max-width:650px){.hud-top{height:61px;padding:8px 9px;gap:8px}.brand{font-size:10px;gap:6px}.brand small{font-size:6px}.mark{width:27px;height:27px}.stats{gap:8px}.stats small{font-size:6px;letter-spacing:.4px}.stats b{font-size:14px}.stats em{font-size:7px}.round-control{width:30px;height:30px}.mission-hud{top:70px;left:8px;width:155px;padding:10px}.mission-hud strong{font-size:14px;margin:5px 0 8px}.eyebrow{font-size:7px}.mission-hud>small{font-size:8px}.traffic-hud{top:70px;right:8px;width:137px;gap:5px}.phase-pill,.flow-meter{padding:8px 7px;font-size:7px;gap:5px}.phase-pill b{font-size:7px}.touch-dock{bottom:9px;width:calc(100% - 16px);justify-content:space-between;gap:3px;padding:5px;border-radius:12px}.dock-button{flex:1;width:auto;height:53px;gap:3px}.dock-button span{font-size:18px}.dock-button small{font-size:6px;letter-spacing:0}.camera-hint{bottom:72px;font-size:6px;letter-spacing:.6px}.start-copy{max-width:90vw}.start-title{font-size:65px;letter-spacing:-5px}.start-copy p{font-size:13px}}
+
+
+/* iPhone / Safari start-screen repair */
+html,body{min-height:100%;height:100%;height:100dvh}
+#viewport{height:100%;height:100dvh}
+.start-screen{
+  z-index:50;
+  inset:0;
+  min-height:100%;
+  min-height:100dvh;
+  padding:calc(env(safe-area-inset-top,0px) + 28px) max(24px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 28px) max(24px,env(safe-area-inset-left,0px));
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  overflow-y:auto;
+  background:#17231f;
+  background-image:radial-gradient(ellipse at 78% 45%,#34463b 0%,#202e27 42%,#121b18 100%);
+}
+.start-shade{display:none}
+.start-copy{width:min(100%,520px);max-width:520px;z-index:2}
+.start-kicker{line-height:1.5}
+.start-title{font-size:clamp(58px,10vw,112px);line-height:.9;letter-spacing:-.065em;margin:22px 0 24px}
+.start-copy p{font-size:clamp(14px,2vw,17px);line-height:1.65;margin:0;max-width:440px}
+.start-copy button{
+  display:inline-flex;align-items:center;justify-content:center;gap:14px;
+  min-height:54px;padding:0 22px;margin-top:28px;border-radius:8px;
+  white-space:normal;max-width:100%;touch-action:manipulation;
+}
+.start-copy button span{margin:0}
+.start-copy>small{display:block;margin-top:24px;line-height:1.5}
+.start-screen.hidden{display:none!important}
+@media(max-width:650px){
+  .start-screen{
+    align-items:center;
+    padding:calc(env(safe-area-inset-top,0px) + 24px) 24px calc(env(safe-area-inset-bottom,0px) + 24px);
+  }
+  .start-copy{width:100%;max-width:430px}
+  .start-kicker{font-size:9px;letter-spacing:2.4px}
+  .start-title{font-size:clamp(58px,15vw,76px);letter-spacing:-.065em;margin:20px 0 22px;line-height:.92}
+  .start-copy p{font-size:15px;line-height:1.55}
+  .start-copy button{width:100%;min-height:56px;margin-top:26px;font-size:10px;letter-spacing:1px}
+  .start-copy>small{margin-top:18px;font-size:8px;letter-spacing:1.4px}
+}
